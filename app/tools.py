@@ -1,7 +1,6 @@
 import ast
 import base64
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -54,7 +53,9 @@ def fetch_github_pr_files(
     head_sha = pr_response.json()["head"]["sha"]
 
     # Get changed files.
-    files_url = f"{GITHUB_API}/repos/{repo_full_name}/pulls/{pull_number}/files"
+    files_url = (
+        f"{GITHUB_API}/repos/{repo_full_name}/pulls/{pull_number}/files"
+    )
 
     files_response = requests.get(
         files_url,
@@ -109,6 +110,7 @@ def fetch_github_pr_files(
         )
 
     return python_files
+
 
 def fetch_github_pr(
     repo_full_name: str,
@@ -203,6 +205,8 @@ def run_linter_tool(code_string: str) -> str:
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+
+
 def commit_to_github(
     repo_full_name: str,
     branch: str,

@@ -24,7 +24,7 @@ class ReviewPayload(BaseModel):
 
 
 @app.post("/api/webhooks/github")
-async def github_webhook(payload: WebhookPayload):
+def github_webhook(payload: WebhookPayload):
 
     repo = payload.repo_name
     pr_num = payload.pull_number
@@ -82,7 +82,7 @@ async def github_webhook(payload: WebhookPayload):
 
 
 @app.post("/api/reviews/{thread_id}/approve")
-async def review_action(thread_id: str, payload: ReviewPayload):
+def review_action(thread_id: str, payload: ReviewPayload):
 
     config = {"configurable": {"thread_id": thread_id}}
 
@@ -106,7 +106,7 @@ async def review_action(thread_id: str, payload: ReviewPayload):
             }
         )
 
-        result = app_graph.invoke(None, config=config)
+        app_graph.invoke(None, config=config)
 
         new_state = app_graph.get_state(config)
 

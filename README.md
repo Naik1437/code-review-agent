@@ -39,28 +39,28 @@ The application automatically fetches Python files from GitHub Pull Requests, pe
 
 ```text
 code-review-agent/
-│
-├── app/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── graph.py
-│   ├── main.py
-│   └── tools.py
-│
-├── tests/
-│   └── test_agent.py
-│
-├── data/
-│   └── workflow_checkpoint.db
-│
-├── .env.example
-├── .gitignore
-├── Dockerfile
-├── docker-compose.yml
-├── openapi.json
-├── requirements.txt
-├── README.md
-└── conftest.py
+â”‚
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ config.py
+â”‚   â”œâ”€â”€ graph.py
+â”‚   â”œâ”€â”€ main.py
+â”‚   â””â”€â”€ tools.py
+â”‚
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ test_agent.py
+â”‚
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ workflow_checkpoint.db
+â”‚
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ Dockerfile
+â”œâ”€â”€ docker-compose.yml
+â”œâ”€â”€ openapi.json
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ README.md
+â””â”€â”€ conftest.py
 ```
 
 The SQLite database is generated automatically when the application starts.
@@ -273,7 +273,7 @@ Run the test suite:
 pytest -v
 ```
 
-The current test suite contains 9 tests covering:
+The current test suite contains 13 automated tests covering:
 
 | Test Category | Description |
 |---|---|
@@ -287,7 +287,7 @@ The current test suite contains 9 tests covering:
 | Successful Validation | Accepts valid refactored code |
 | Failed Validation | Rejects invalid refactored code |
 
-**Latest test result: 9 passed.**
+**Latest verified result: 13 tests passed.**
 
 ## Demonstrated Workflow Scenarios
 
@@ -335,28 +335,3 @@ The agent uses three Python code analysis tools inside a temporary-file executio
 - **Pylint:** Identifies code quality issues.
 
 Python AST validation is also performed to detect syntax errors.
-
-## Automated Testing
-
-The project includes 13 automated tests using pytest.
-
-Run tests:
-
-```bash
-pytest -v
-```
-
-Latest verified result: **13 tests passed**.
-
-## Docker Deployment
-
-Build and start the application:
-
-```bash
-docker compose build
-docker compose up -d
-```
-
-Open Swagger documentation:
-
-`http://localhost:8000/docs`
